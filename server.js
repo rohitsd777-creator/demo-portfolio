@@ -263,11 +263,16 @@ function saveLocalPortfolio(payload) {
 // Supabase Storage Helpers (zero external dependencies — built-in fetch)
 // -------------------------------------------------------------------------
 function supabaseHeaders(extra = {}) {
-    return {
+    const headers = {
         apikey: SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
         ...extra
     };
+    // New sb_secret_... keys are not JWTs and must only use the apikey header;
+    // legacy service_role JWT keys also expect Authorization: Bearer.
+    if (!SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_secret_')) {
+        headers.Authorization = `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`;
+    }
+    return headers;
 }
 
 async function fetchSupabaseRow() {
