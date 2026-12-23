@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit SD — Data Science Student & AI-Assisted Developer</title>
+    <meta name="description" content="Portfolio of Rohit SD: MSc Data Science Student, AI-Assisted Developer, NitroStack Hackathon 2nd Runner-Up, and SEBI-NISM Certified.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Paper Grain SVG Filter -->
+    <svg class="paper-grain-svg" aria-hidden="true" width="100%" height="100%">
+        <filter id="paper-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+            <feColorMatrix type="matrix" values="0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.6 0"></feColorMatrix>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#paper-grain)"></rect>
+    </svg>
+
+    <!-- Self-Contained WebGL Background Canvas -->
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <!-- Top Progress Bar -->
+    <div id="scrollProgress"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="#home" class="logo" id="navLogo">RSD <span class="logo-badge">Portfolio</span></a>
+
+                <ul class="nav-links" id="navLinks"></ul>
+
+                <div class="nav-actions">
+                    <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark/Light Mode">
+                        <svg id="sunIcon" style="display: none;" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c-.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c-.39-.39-.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03 1.03 1.41 0l1.06-1.06z"/></svg>
+                        <svg id="moonIcon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+                    </button>
+
+                    <a href="#contact" class="btn-primary">Contact Me</a>
+
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section" data-ambient="light">
+        <div class="container">
+            <div class="hero-grid" id="heroContent"></div>
+        </div>
+    </section>
+
+    <!-- Stats Highlight Band -->
+    <div class="stats-band" data-ambient="dark">
+        <div class="container">
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+    </div>
+
+    <!-- About & Education Section -->
+    <section id="about" data-ambient="light">
+        <div class="container" id="aboutContent"></div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" data-ambient="light">
+        <div class="container" id="experienceContent"></div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" data-ambient="light">
+        <div class="container" id="projectsContent"></div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="certificates-section" data-ambient="light">
+        <div class="container" id="certificatesContent"></div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="modal-overlay" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate Preview">
+        <div class="modal-content">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close Preview">&times;</button>
+            <button type="button" class="modal-nav-btn modal-prev-btn" id="modalPrevBtn" aria-label="Previous Certificate">&#8249;</button>
+            <button type="button" class="modal-nav-btn modal-next-btn" id="modalNextBtn" aria-label="Next Certificate">&#8250;</button>
+            <img id="modalImg" src="" alt="Certificate Preview">
+            <div class="modal-footer">
+                <div class="modal-caption" id="modalCaption"></div>
+                <div class="modal-counter" id="modalCounter"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI-Assisted Development Feature Section -->
+    <section id="ai-dev" data-ambient="dark">
+        <div class="container" id="aiDevContent"></div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section id="skills" data-ambient="light">
+        <div class="container" id="skillsContent"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" data-ambient="light">
+        <div class="container" id="contactContent"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p id="footerText"></p>
+        </div>
+    </footer>
+
+    <!-- Portfolio Data & Dynamic Renderer -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

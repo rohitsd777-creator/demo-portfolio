@@ -1,0 +1,10 @@
+# Secrets & local config — NEVER commit these
+settings.json
+.env
+.env.*
+!.env.example
+
+# Local runtime backups & temp files
+data/portfolio.bak.json
+*.tmp
+node_modules/

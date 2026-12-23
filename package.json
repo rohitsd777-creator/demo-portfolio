@@ -1,0 +1,9 @@
+{
+  "name": "rohit-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dynamic portfolio with a zero-dependency Node.js backend and admin editor.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

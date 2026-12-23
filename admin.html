@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Editor — Backend Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="admin-topbar">
+        <div class="admin-topbar-inner">
+            <div class="admin-brand">
+                <span class="admin-logo">RSD</span>
+                <span class="admin-badge">Backend Editor</span>
+                <span class="status-pill" id="connectionStatus">Connecting…</span>
+            </div>
+
+            <div class="admin-actions">
+                <button type="button" class="btn btn-ghost" id="reloadBtn">Reload</button>
+                <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Live Site ↗</a>
+                <button type="button" class="btn btn-primary" id="saveBtn">Save Changes</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-layout">
+        <aside class="admin-sidebar" aria-label="Editor Sections">
+            <nav class="admin-tabs" id="editorTabs">
+                <button type="button" class="admin-tab active" data-tab="profile">Profile & Hero</button>
+                <button type="button" class="admin-tab" data-tab="about">About & Education</button>
+                <button type="button" class="admin-tab" data-tab="experience">Experience</button>
+                <button type="button" class="admin-tab" data-tab="projects">Projects</button>
+                <button type="button" class="admin-tab" data-tab="certificates">Certificates</button>
+                <button type="button" class="admin-tab" data-tab="skills">Skills</button>
+                <button type="button" class="admin-tab" data-tab="aidev">AI Dev Banner</button>
+                <button type="button" class="admin-tab" data-tab="assistant">Assistant & Footer</button>
+            </nav>
+
+            <div class="sidebar-meta">
+                <div class="meta-label">Last Saved</div>
+                <div class="meta-value" id="lastSavedText">—</div>
+                <div class="meta-hint">Shortcut: <kbd>Ctrl</kbd> + <kbd>S</kbd></div>
+            </div>
+        </aside>
+
+        <section class="admin-content" id="editorContent">
+            <div class="loading-card">Loading portfolio data from backend…</div>
+        </section>
+    </main>
+
+    <!-- Optional Password Prompt (shown only if server has ADMIN_PASSWORD set) -->
+    <div class="auth-overlay" id="authOverlay" hidden>
+        <form class="auth-card" id="authForm">
+            <h2>Admin Password Required</h2>
+            <p>This server has <code>ADMIN_PASSWORD</code> enabled. Enter your password to save changes.</p>
+            <input type="password" id="authPasswordInput" class="input" placeholder="Enter admin password" required>
+            <div class="auth-actions">
+                <button type="button" class="btn btn-ghost" id="authCancelBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Unlock & Save</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
